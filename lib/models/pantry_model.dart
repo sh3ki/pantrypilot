@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 enum FoodCategory { dairy, produce, meat, bakery, beverages, snacks, condiments, frozen, grains, pantry }
 
 enum ExpiryStatus { fresh, expiringSoon, expired }
@@ -18,18 +20,18 @@ extension FoodCategoryExt on FoodCategory {
     }
   }
 
-  String get emoji {
+  IconData get icon {
     switch (this) {
-      case FoodCategory.dairy: return '🥛';
-      case FoodCategory.produce: return '🥦';
-      case FoodCategory.meat: return '🥩';
-      case FoodCategory.bakery: return '🍞';
-      case FoodCategory.beverages: return '🧃';
-      case FoodCategory.snacks: return '🍿';
-      case FoodCategory.condiments: return '🧂';
-      case FoodCategory.frozen: return '🧊';
-      case FoodCategory.grains: return '🌾';
-      case FoodCategory.pantry: return '🫙';
+      case FoodCategory.dairy: return Icons.water_drop_rounded;
+      case FoodCategory.produce: return Icons.eco_rounded;
+      case FoodCategory.meat: return Icons.restaurant_rounded;
+      case FoodCategory.bakery: return Icons.bakery_dining_rounded;
+      case FoodCategory.beverages: return Icons.local_cafe_rounded;
+      case FoodCategory.snacks: return Icons.cookie_rounded;
+      case FoodCategory.condiments: return Icons.science_rounded;
+      case FoodCategory.frozen: return Icons.ac_unit_rounded;
+      case FoodCategory.grains: return Icons.grass_rounded;
+      case FoodCategory.pantry: return Icons.inventory_2_rounded;
     }
   }
 }
@@ -37,7 +39,7 @@ extension FoodCategoryExt on FoodCategory {
 class PantryItem {
   final String id;
   final String name;
-  final String emoji;
+  final IconData icon;
   final FoodCategory category;
   final double quantity;
   final String unit;
@@ -49,7 +51,7 @@ class PantryItem {
   PantryItem({
     required this.id,
     required this.name,
-    required this.emoji,
+    required this.icon,
     required this.category,
     required this.quantity,
     required this.unit,
@@ -77,7 +79,7 @@ class PantryItem {
 class ShoppingItem {
   final String id;
   final String name;
-  final String emoji;
+  final IconData icon;
   final String quantity;
   final FoodCategory category;
   bool isChecked;
@@ -85,7 +87,7 @@ class ShoppingItem {
   ShoppingItem({
     required this.id,
     required this.name,
-    required this.emoji,
+    required this.icon,
     required this.quantity,
     required this.category,
     this.isChecked = false,
@@ -95,7 +97,7 @@ class ShoppingItem {
 class Recipe {
   final String id;
   final String name;
-  final String emoji;
+  final IconData icon;
   final int cookTime;
   final int servings;
   final List<String> ingredients;
@@ -104,7 +106,7 @@ class Recipe {
   const Recipe({
     required this.id,
     required this.name,
-    required this.emoji,
+    required this.icon,
     required this.cookTime,
     required this.servings,
     required this.ingredients,
