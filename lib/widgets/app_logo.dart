@@ -8,15 +8,26 @@ class AppLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primary = light ? Colors.white : AppTheme.primary;
-    final secondary = light ? const Color(0xFFFDE68A) : AppTheme.secondary;
     return Row(mainAxisSize: MainAxisSize.min, children: [
-      Text('🥗', style: TextStyle(fontSize: size * 1.2)),
-      const SizedBox(width: 6),
-      RichText(text: TextSpan(children: [
-        TextSpan(text: 'Pantry', style: TextStyle(fontSize: size, fontWeight: FontWeight.w800, color: primary)),
-        TextSpan(text: 'Pilot', style: TextStyle(fontSize: size, fontWeight: FontWeight.w800, color: secondary)),
-      ])),
+      Container(
+        width: size * 1.6,
+        height: size * 1.6,
+        decoration: BoxDecoration(
+          color: light ? Colors.white : AppTheme.surface,
+          borderRadius: BorderRadius.circular(size * 0.35),
+        ),
+        padding: EdgeInsets.all(size * 0.22),
+        child: Image.asset(
+          'assets/images/pantrypilot logo.png',
+          fit: BoxFit.contain,
+        ),
+      ),
+      const SizedBox(width: 8),
+      Text('PantryPilot', style: TextStyle(
+        fontSize: size * 0.8,
+        fontWeight: FontWeight.w800,
+        color: light ? Colors.white : AppTheme.textPrimary,
+      )),
     ]);
   }
 }
@@ -28,9 +39,9 @@ class PantryItemTile extends StatelessWidget {
 
   Color _statusColor() {
     final status = item.expiryStatus.toString();
-    if (status.contains('expired')) return AppTheme.accent;
-    if (status.contains('expiringSoon')) return AppTheme.secondary;
-    return AppTheme.primary;
+    if (status.contains('expired')) return AppTheme.warning;
+    if (status.contains('expiringSoon')) return AppTheme.accent;
+    return AppTheme.secondary;
   }
 
   String _statusLabel() {
@@ -53,12 +64,12 @@ class PantryItemTile extends StatelessWidget {
           Container(
             width: 50, height: 50,
             decoration: BoxDecoration(color: color.withOpacity(0.1), borderRadius: BorderRadius.circular(12)),
-            child: Center(child: Text(item.emoji, style: const TextStyle(fontSize: 24))),
+            child: Center(child: Icon(item.icon, color: color, size: 24)),
           ),
           const SizedBox(width: 12),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(item.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
-            Text('${item.quantity} ${item.unit}', style: TextStyle(fontSize: 13, color: Colors.grey.shade600)),
+            Text(item.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15, color: AppTheme.textPrimary)),
+            Text('${item.quantity} ${item.unit}', style: const TextStyle(fontSize: 13, color: AppTheme.textSecondary)),
           ])),
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
             Container(
@@ -67,7 +78,7 @@ class PantryItemTile extends StatelessWidget {
               child: Text(_statusLabel(), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: color)),
             ),
             const SizedBox(height: 4),
-            Text('Exp: ${item.expiryDate}', style: TextStyle(fontSize: 11, color: Colors.grey.shade500)),
+            Text('Exp: ${item.expiryDate}', style: const TextStyle(fontSize: 11, color: AppTheme.textSecondary)),
           ]),
         ]),
       ),
