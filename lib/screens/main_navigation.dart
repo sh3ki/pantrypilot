@@ -5,10 +5,10 @@ import 'shopping_screen.dart';
 import 'recipes_screen.dart';
 import 'insights_screen.dart';
 import 'profile_screen.dart';
+import 'add_pantry_item_screen.dart';
 
 class MainNavigation extends StatefulWidget {
   const MainNavigation({super.key});
-
   @override
   State<MainNavigation> createState() => _MainNavigationState();
 }
@@ -29,10 +29,18 @@ class _MainNavigationState extends State<MainNavigation> {
     return Scaffold(
       body: IndexedStack(index: _index, children: _screens),
       floatingActionButton: _index == 0 ? FloatingActionButton.extended(
-        onPressed: () {},
+        onPressed: () async {
+          final added = await Navigator.push<bool>(
+            context,
+            MaterialPageRoute(builder: (_) => const AddPantryItemScreen()),
+          );
+          if (added == true && mounted) {
+            setState(() {});
+          }
+        },
         backgroundColor: AppTheme.primary,
         foregroundColor: Colors.white,
-        icon: const Icon(Icons.add),
+        icon: const Icon(Icons.add_rounded),
         label: const Text('Add Item', style: TextStyle(fontWeight: FontWeight.w700)),
       ) : null,
       bottomNavigationBar: NavigationBar(
