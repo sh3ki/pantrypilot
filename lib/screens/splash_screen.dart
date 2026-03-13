@@ -4,7 +4,6 @@ import 'main_navigation.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
-
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
@@ -32,41 +31,49 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        decoration: BoxDecoration(gradient: AppTheme.heroGradient),
-        child: SafeArea(child: Center(child: FadeTransition(
-          opacity: _fade,
-          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            ScaleTransition(scale: _scale, child: const Text('🥗', style: TextStyle(fontSize: 100))),
-            const SizedBox(height: 20),
-            RichText(text: const TextSpan(children: [
-              TextSpan(text: 'Pantry', style: TextStyle(fontSize: 42, fontWeight: FontWeight.w800, color: Colors.white)),
-              TextSpan(text: 'Pilot', style: TextStyle(fontSize: 42, fontWeight: FontWeight.w800, color: Color(0xFFFDE68A))),
-            ])),
-            const SizedBox(height: 8),
-            const Text('Smart kitchen, less waste.', style: TextStyle(color: Colors.white70, fontSize: 16)),
-            const SizedBox(height: 40),
-            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              _Feature('🥦', 'Pantry'),
-              const SizedBox(width: 28),
-              _Feature('🛒', 'Shopping'),
-              const SizedBox(width: 28),
-              _Feature('👨‍🍳', 'Recipes'),
-            ]),
+      backgroundColor: AppTheme.primary,
+      body: SafeArea(child: Center(child: FadeTransition(
+        opacity: _fade,
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          ScaleTransition(
+            scale: _scale,
+            child: Container(
+              width: 120,
+              height: 120,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(32),
+              ),
+              padding: const EdgeInsets.all(18),
+              child: Image.asset('assets/images/pantrypilot logo.png', fit: BoxFit.contain),
+            ),
+          ),
+          const SizedBox(height: 24),
+          const Text('PantryPilot', style: TextStyle(fontSize: 38, fontWeight: FontWeight.w800, color: Colors.white)),
+          const SizedBox(height: 8),
+          Text('Smart kitchen, less waste.', style: TextStyle(color: Colors.white.withOpacity(0.7), fontSize: 16)),
+          const SizedBox(height: 40),
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            _Feature(Icons.kitchen_rounded, 'Pantry'),
+            const SizedBox(width: 28),
+            _Feature(Icons.shopping_cart_rounded, 'Shopping'),
+            const SizedBox(width: 28),
+            _Feature(Icons.restaurant_menu_rounded, 'Recipes'),
           ]),
-        ))),
-      ),
+        ]),
+      ))),
     );
   }
 }
 
 class _Feature extends StatelessWidget {
-  final String emoji, label;
-  const _Feature(this.emoji, this.label);
+  final IconData icon;
+  final String label;
+  const _Feature(this.icon, this.label);
 
   @override
   Widget build(BuildContext context) => Column(children: [
-    Text(emoji, style: const TextStyle(fontSize: 26)),
+    Icon(icon, color: Colors.white.withOpacity(0.85), size: 28),
     const SizedBox(height: 4),
     Text(label, style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w700)),
   ]);
