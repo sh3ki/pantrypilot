@@ -1,4 +1,4 @@
-package com.portfolio.pantrypilot
+package com.pantrypilot.app
 
 import io.flutter.embedding.android.FlutterActivity
 
